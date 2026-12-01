@@ -1,4 +1,4 @@
-import React, {FC, PropsWithChildren, useEffect, useRef, useState,} from "react";
+import React, {FC, PropsWithChildren, useEffect, useState,} from "react";
 import {useTranslation} from "react-i18next";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {AxiosError} from "axios";
@@ -15,14 +15,11 @@ import {UserProfileSettings} from "./types/userProfileSettings";
 import {
     isHiddenFeaturesEnabled,
     isValidationsEnabled,
-    SESSION_EXTEND_DELAY_AFTER_LOAD,
-    SESSION_EXTEND_INTERVAL,
     STATUS_COMMENT_LENGTH,
     USER_IDLE_STATUS_TIMEOUT
 } from "./constants/config";
 import apiDev from "./services/api-dev";
 import {AUTHORITY} from "./types/authorities";
-import {useCookies} from "react-cookie";
 import "./Header.scss";
 import {UserInfo} from "./types/userInfo.ts";
 import useChatNotifyEffect from "./hooks/useChatNotifyEffect.tsx";
@@ -74,7 +71,6 @@ const Header: FC<PropsWithChildren<UserStoreStateProps>> = ({user, toastContext,
     const [editingStatusComment, setEditingStatusComment] = useState(statusComment);
     const chatCsaActive = useStore((state) => state.chatCsaActive);
     const userProfileSettings = useStore((state) => state.userProfileSettings);
-    const customJwtCookieKey = "customJwtCookie";
 
     useEffect(() => {
         if (userInfo) {
@@ -166,7 +162,6 @@ const Header: FC<PropsWithChildren<UserStoreStateProps>> = ({user, toastContext,
         };
     }, []);
 
-    const [_, setCookie] = useCookies([customJwtCookieKey]);
     const unansweredChatsLength = useStore((state) => state.unansweredChatsLength());
     const forwardedChatsLength = useStore((state) => state.forwordedChatsLength());
     const pendingChatsLength = useStore((state) => state.pendingChatsLength());
@@ -237,15 +232,6 @@ const Header: FC<PropsWithChildren<UserStoreStateProps>> = ({user, toastContext,
         },
     });
 
-  const extendUserSessionMutation = useMutation({
-    mutationFn: () => apiDev.post("extend", {}),
-    onSuccess: () => {
-      const sessionLength = Number(userInfo?.JWTExpirationTimestamp) - Number(userInfo?.JWTCreated);
-      if (sessionLength > 0) localStorage.setItem("exp", String(Date.now() + sessionLength));
-    },
-    onError: (error: AxiosError) => {},
-  });
-
     const logoutMutation = useMutation({
         mutationFn: () => {
             return apiDev.get("accounts/logout")
@@ -306,16 +292,6 @@ const Header: FC<PropsWithChildren<UserStoreStateProps>> = ({user, toastContext,
         timeout: awayStatusTimeout,
         throttle: 500,
         disabled: !awayStatusActive,
-    });
-
-    const mountedAt = useRef(Date.now());
-
-    useIdleTimer({
-        onAction: () => {
-            if (Date.now() - mountedAt.current < SESSION_EXTEND_DELAY_AFTER_LOAD) return;
-            extendUserSessionMutation.mutate();
-        },
-        throttle: SESSION_EXTEND_INTERVAL,
     });
 
     const handleUserProfileSettingsChange = (key: string, checked: boolean) => {

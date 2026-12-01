@@ -1,6 +1,10 @@
 # Changelog
 All changes to this project will be documented in this file.
 
+## [0.1.58] - 01-12-2026
+
+- Removed session extend logic
+
 ## [0.1.57] - 21-10-2026
 
 - Fixed truncated and malformed toast messages
