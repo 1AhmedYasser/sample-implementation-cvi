@@ -272,6 +272,29 @@
           "en": "Faulty Services"
         },
         "path": "/faultyServices"
+      },
+      {
+        "label": {
+          "et": "Impordi ülevaatus",
+          "en": "Import Review"
+        },
+        "path": "/import-review",
+        "children": [
+          {
+            "label": {
+              "et": "Ülevaatused",
+              "en": "Reviews"
+            },
+            "path": "/import-review"
+          },
+          {
+            "label": {
+              "et": "URL-ide reeglid",
+              "en": "URL Rules"
+            },
+            "path": "/import-review/url-rules"
+          }
+        ]
       }
     ]
   },

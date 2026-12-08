@@ -2,6 +2,11 @@
 
 All changes to this project will be documented in this file.
 
+## [0.2.18] - 08-12-2026
+
+- Added import review and URL rules to services menu items
+- Fixed parent path menu item staying active on nested sibling routes
+
 ## [0.2.17] - 19-11-2026
 
 - Add knowledge center permission to service manager

@@ -62,7 +62,10 @@ const MenuTree: FC<MenuTreeProps> = ({
             </>
         ) : (
           serviceId.includes(menuItem.id!)
-            ? <NavLink to={menuItem.path || '#'}>
+            ? <NavLink
+                to={menuItem.path || '#'}
+                end={menuItems.some((sibling) => sibling !== menuItem && !!menuItem.path && !!sibling.path?.startsWith(menuItem.path + '/'))}
+              >
                 <MenuItemLabel menuItem={menuItem} currentlySelectedLanguage={currentlySelectedLanguage} />
               </NavLink>
             : <a href={(menuData.find(dataItem => dataItem.id === menuItem.id)?.url ?? '') + menuItem.path}>
